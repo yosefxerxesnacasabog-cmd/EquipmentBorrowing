@@ -14,7 +14,7 @@ for Lab 6. The final Lab 6 tag will be `lab6-submitted` only after completion.
 | Phase | Work | Status |
 | --- | --- | --- |
 | 1 | xUnit HTTP/PostgreSQL test infrastructure, fixed clock and isolated fixtures | Complete: 3 fixture checks and 7 legacy tests passed; [execution](lab6-execution-record.md) |
-| 2 | TC6-U01/U02/U12–U16: catalog, availability, registration, editing, eligibility | Not run |
+| 2 | TC6-U01/U02/U12–U16: catalog, availability, registration, editing, eligibility | Complete: seven scenarios passed; full current suite 17/17 passed; [execution](lab6-execution-record.md#phase-2---catalog-and-management) |
 | 3 | TC6-U03–U09: checkout, return, histories, queries | Not run |
 | 4 | TC6-E01–E08: edge/failure/constraints/rollback/transport/persistence/restart | Not run |
 | 5 | MA6-01/02, defect corrections and affected/broader regression | Not run |

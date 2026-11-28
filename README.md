@@ -38,10 +38,19 @@ that need the original fixture. TestServer proves real ASP.NET Core routing and
 HTTP handling; it does not prove a real API process restart or desktop behavior.
 Those require the later TC6-E08 and MA6 checks.
 
-**Phase 1 status:** test foundation only. The 22 TC6 objectives and MA6-01/02 are
-not declared complete by these infrastructure checks or by Lab 5 evidence.
-The three fixture checks and seven existing regression tests passed; see the
-[execution and diagnostic record](docs/lab6-execution-record.md).
+**Current status:** Phases 1 and 2 complete. Seven mapped scenarios
+(TC6-U01/U02/U12-U16), three fixture checks and seven legacy tests passed:
+17 passed, zero failed/skipped. The remaining TC6 objectives and MA6-01/02
+are pending; old Lab 5 results do not substitute for their execution.
+See [execution and diagnostics](docs/lab6-execution-record.md),
+[incremental traceability](docs/lab6-traceability.md) and
+[actual Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json).
+
+Run only Phase 2 scenarios with:
+
+```powershell
+dotnet test tests/EquipmentBorrowing.IntegrationTests --filter FullyQualifiedName~CatalogManagementTests
+```
 
 # Laboratory Activity 5 — API integration and acceptance
 

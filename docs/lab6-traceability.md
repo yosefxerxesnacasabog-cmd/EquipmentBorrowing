@@ -1,0 +1,58 @@
+# Lab 6 requirements traceability (incremental)
+
+The actual tests below live in
+[CatalogManagementTests](../tests/EquipmentBorrowing.IntegrationTests/CatalogManagementTests.cs).
+Each test has a `Scenario` trait matching the supplied TC6 ID. All requests pass
+through the actual ASP.NET Core pipeline and each scenario uses its own migrated
+PostgreSQL database. [ApiCheck](../tests/EquipmentBorrowing.IntegrationTests/Fixtures/ApiCheck.cs)
+records request/status/body and independent before/after snapshots. GETs and
+rejected mutations must not change rows. Assertions also verify expected saved
+fields, defaults, identities and relationships, not just HTTP status.
+
+## UC to automated scenario coverage
+
+| UC | BR | API | Required TC6 | Actual implementation | Execution/evidence |
+| --- | --- | --- | --- | --- | --- |
+| UC-01 Catalog | BR-05-07,10,19 | 01 | U01,E07 | `U01_Catalog_matches_all_seeded_ids_names_and_availability_then_empty` | U01: see [Phase 2 execution](lab6-execution-record.md#phase-2---catalog-and-management); E07 pending |
+| UC-02 Available | BR-10,19 | 01 | U02 | `U02_Available_filter_includes_only_E2_E3_E6_E7_then_none` | See Phase 2 execution |
+| UC-03 Single issue | BR-08-11,14-16,19 | 10,13 | U03,E02,E03,E05,E07,E08 | Not implemented as mapped scenarios yet | Not Run; phases 3/4 |
+| UC-04 Active list | BR-14,19 | 14 | U04,U09 | Not implemented yet | Not Run; phase 3 |
+| UC-05 Return/history | BR-10,13-14,19 | 12,13 | U05,U14,E08 | U14 exercises return while restricted; dedicated U05/E08 pending | U14: Phase 2; U05/E08 Not Run |
+| UC-06 Batch | BR-08-12,14-16,19 | 11 | U06,E02-E05,E07 | Not implemented yet | Not Run; phases 3/4 |
+| UC-07 Student history | BR-14,19 | 03,15 | U07 | U13 uses active/returned history preservation; dedicated U07 pending | U07 Not Run; phase 3 |
+| UC-08 Item history | BR-14,19 | 07,16 | U08,U16 | U16 checks existing active item relationship; dedicated U08 pending | U16: Phase 2; U08 Not Run |
+| UC-09 Search/order | BR-17,19 | 14 | U09,E03 | Not implemented yet | Not Run; phases 3/4 |
+| UC-12 Register student | BR-01-02,16,19 | 03,04 | U12,E01,E08 | `U12_Registration_returns_generated_identity_location_defaults_and_durable_student` | U12: Phase 2; E01/E08 pending |
+| UC-13 Edit student | BR-01-03,14,16,19 | 02,03,05,15 | U13,E01,E06 | `U13_Search_and_edit_preserve_student_identity_and_active_returned_relationships` | U13: Phase 2; E01/E06 pending |
+| UC-14 Eligibility | BR-04,08,13-14,19 | 06,10,12 | U14 | `U14_Restriction_blocks_issue_but_allows_return_and_permit_restores_issue` | See Phase 2 execution |
+| UC-15 Register item | BR-05-06,10,16,19 | 07,08 | U15,E01,E08 | `U15_Equipment_registration_has_location_default_and_duplicate_rejection_without_writes` | U15: Phase 2; E01/E08 pending |
+| UC-16 Edit item | BR-05-07,10,14,16,19 | 07,09,16 | U16,E01,E06 | `U16_Equipment_edit_keeps_unavailable_state_and_original_active_relationship` | U16: Phase 2; E01/E06 pending |
+
+U/E abbreviate TC6-U/TC6-E. Shared route execution does not automatically complete
+another scenario's additional objectives. Fixture checks from Phase 1 remain
+infrastructure evidence and are not substituted for TC6 scenario completion.
+
+## Actual HTTP operation coverage so far
+
+| API | Actual Phase 2 HTTP scenario | Remaining work |
+| --- | --- | --- |
+| API-01 GET equipment | U01,U02; ID resolution U14/U16 | Full error/contract cases later |
+| API-02 GET students | U13 matching and empty search; U14 ID resolution | Full edge cases later |
+| API-03 GET student | U12 follows asserted Location; U13 before/after | Missing-history cases later |
+| API-04 POST student | U12 | E01 uniqueness/invalid tests later |
+| API-05 PUT student | U13 | E01/E06 rejected edits later |
+| API-06 PATCH eligibility | U14 restrict and permit | Other edge cases later |
+| API-07 GET item | U15 follows asserted Location; U16 before/after | Missing cases later |
+| API-08 POST item | U15 success and normalized duplicate | Direct PostgreSQL uniqueness E01 later |
+| API-09 PUT item | U16 | Protected fields E06 later |
+| API-10 POST borrowing | U14 rejection while restricted, success after permit | U03 and edge objectives later |
+| API-11 POST checkout request | Not Run | Phase 3 |
+| API-12 POST return | U14 while restricted | U05 repeat-return/history later |
+| API-13 GET borrowing | Not Run in Phase 2 mapped scenarios | Phase 3 |
+| API-14 GET borrowings | Not Run | Phase 3 |
+| API-15 GET student history | U13 active/returned relationships; U14 after issue | U07 empty/missing later |
+| API-16 GET item history | U16 retained active relationship | U08 returned/empty/missing later |
+
+Machine-readable OpenAPI consistency, MA6-01/02 and TC6-E08 actual restart remain
+pending. The consolidated execution record will link the sanitized captures and
+test outcomes after each executed phase. No `lab6-submitted` tag exists yet.

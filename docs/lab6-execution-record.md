@@ -40,11 +40,48 @@ documented in [baseline/plan](lab6-baseline-and-plan.md) and [README](../README.
   process restart, TC6-E01-E08 failure scenarios and MA6-01/02 remain Not Run.
   In-process WebApplicationFactory startup is not evidence of process restart.
 
+## Phase 2 - catalog and management
+
+Executed November 29, 2026, Asia/Manila. Same .NET/PostgreSQL environment as
+Phase 1; D remains November 10 at UTC+08. A fresh generated database is migrated
+and seeded for each scenario, with a reset between the catalog/filter subcases.
+No API/desktop host or production business code changes were needed in this phase.
+
+| Scenario / actual method in `CatalogManagementTests` | Expected and observed | Result |
+| --- | --- | --- |
+| TC6-U01 / `U01_Catalog_matches_all_seeded_ids_names_and_availability_then_empty` | 200 exact seven codes/names/availability, IDs match fresh rows, null descriptions; 200 `[]` after isolated empty setup. GETs preserve database snapshots. | Passed |
+| TC6-U02 / `U02_Available_filter_includes_only_E2_E3_E6_E7_then_none` | 200 E2/E3/E6/E7 only, all available, exact IDs match available subset; none-available subcase returns `[]` while full catalog still has seven. | Passed |
+| TC6-U12 / `U12_Registration_returns_generated_identity_location_defaults_and_durable_student` | 201 generated ID and correct Location, eligible true and null contact. GET Location 200 matches response. Fresh PostgreSQL has one added ST-500/Eli row; all original rows/tables unchanged. | Passed |
+| TC6-U13 / `U13_Search_and_edit_preserve_student_identity_and_active_returned_relationships` | Matching/no-match API-02 searches 200 with S1/`[]`. GET/PUT/GET/history 200; same student ID, edited name/contact, active/returned loan IDs and foreign keys retained. Fresh snapshot changes only S1. | Passed |
+| TC6-U14 / `U14_Restriction_blocks_issue_but_allows_return_and_permit_restores_issue` | PATCH 200 restriction with loans/items intact; issue 409 with unchanged rows; restricted return 200 keeps original loan with D return date and Camera available. Permit 200, Laptop issue 201; fresh row relationships/availability and all three retained student history entries verified. | Passed |
+| TC6-U15 / `U15_Equipment_registration_has_location_default_and_duplicate_rejection_without_writes` | 201 EQ-008/Scanner, generated ID/Location, available true and null description; GET Location 200. Fresh PostgreSQL adds only that item. Normalized duplicate ` eq-001 ` returns 409 with exact before/after snapshots unchanged. | Passed |
+| TC6-U16 / `U16_Equipment_edit_keeps_unavailable_state_and_original_active_relationship` | GET/PUT/GET/history 200, edited Camera name/description, same ID/code, still unavailable. Original active loan/student IDs retained; nested equipment reflects edit. Fresh snapshot changes only E1 descriptive row. | Passed |
+
+Regression execution: **10 integration tests passed** (seven mapped scenarios
+plus three infrastructure checks), **seven legacy tests passed**, zero failed
+or skipped. Build: zero warnings/errors. Generated database cleanup count: zero.
+This is 7 of the 22 required automated scenario objectives, not 17 of 22; the
+three infrastructure and seven legacy tests are additional checks.
+
+Evidence: [test outcomes](evidence/lab6/phase2-results.json) and
+[33 actual HTTP captures with independent PostgreSQL before/after snapshots](evidence/lab6/phase2-http-evidence.json).
+The capture helper asserts HTTP status/content type, safe error shape, Location
+for creation, read-only behavior and unchanged state for rejected mutations.
+Individual scenarios assert their own expected field values and relationships.
+Raw TRX stays in ignored `TestResults/phase2-retest/`.
+
+Diagnostic: the first attempt aborted before test execution because session
+network restrictions prevented VSTest's local testhost handshake and PostgreSQL
+access. It is recorded as Aborted, not a failing application assertion or a pass.
+After network permission was granted, the same compiled code ran successfully.
+The two aborted TRX files are retained locally in `TestResults/phase2/`.
+No application defect or disabled assertion was required for this correction.
+
 ## Remaining execution record
 
 | Required objectives | Status | Planned phase |
 | --- | --- | --- |
-| TC6-U01/U02/U12-U16 | Not Run as mapped TC6 scenarios | 2 |
+| TC6-U01/U02/U12-U16 | Passed, seven identifiable enabled scenario tests | 2 complete |
 | TC6-U03-U09 | Not Run as mapped TC6 scenarios | 3 |
 | TC6-E01-E08 | Not Run | 4 |
 | MA6-01/02 | Not Run | 5 |

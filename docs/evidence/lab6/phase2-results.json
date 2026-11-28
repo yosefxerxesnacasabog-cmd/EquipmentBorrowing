@@ -1,0 +1,116 @@
+{
+  "phase": 2,
+  "localDate": "2026-11-29",
+  "fixedLocalDate": "2026-11-10",
+  "timeZone": "UTC+08",
+  "runs": [
+    {
+      "start": "2026-11-29T00:25:14.0033269+08:00",
+      "finish": "2026-11-29T00:26:01.4779375+08:00",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U12_Registration_returns_generated_identity_location_defaults_and_durable_student",
+          "outcome": "Passed",
+          "duration": "00:00:03.4646352"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Independent_scenarios_do_not_share_rows_and_reset_restores_the_same_fixture",
+          "outcome": "Passed",
+          "duration": "00:00:07.3439154"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U02_Available_filter_includes_only_E2_E3_E6_E7_then_none",
+          "outcome": "Passed",
+          "duration": "00:00:10.8517118"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U14_Restriction_blocks_issue_but_allows_return_and_permit_restores_issue",
+          "outcome": "Passed",
+          "duration": "00:00:07.6674635"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Migrated_fixture_exposes_deterministic_related_records_through_real_pipeline",
+          "outcome": "Passed",
+          "duration": "00:00:09.4389947"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U13_Search_and_edit_preserve_student_identity_and_active_returned_relationships",
+          "outcome": "Passed",
+          "duration": "00:00:08.5603428"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Checkout_validation_and_persisted_dates_use_injected_clock_instead_of_machine_date",
+          "outcome": "Passed",
+          "duration": "00:00:05.7562103"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U01_Catalog_matches_all_seeded_ids_names_and_availability_then_empty",
+          "outcome": "Passed",
+          "duration": "00:00:04.2545076"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U15_Equipment_registration_has_location_default_and_duplicate_rejection_without_writes",
+          "outcome": "Passed",
+          "duration": "00:00:03.8558154"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U16_Equipment_edit_keeps_unavailable_state_and_original_active_relationship",
+          "outcome": "Passed",
+          "duration": "00:00:05.6817605"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-29T00:26:02.0052428+08:00",
+      "finish": "2026-11-29T00:26:04.9048923+08:00",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.DemonstrateSuccessfulBorrowing",
+          "outcome": "Passed",
+          "duration": "00:00:00.0036082"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.5882819"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentIsNotAllowed_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0007737"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentHasThreeActiveBorrowings_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0024639"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WithAvailableEquipment_ReturnsTrue",
+          "outcome": "Passed",
+          "duration": "00:00:00.0009280"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0010891"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentIsUnavailable_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0007833"
+        }
+      ]
+    }
+  ],
+  "remainingGeneratedDatabases": 0,
+  "earlierAttempt": {
+    "status": "Aborted",
+    "reason": "Session network restrictions prevented VSTest testhost communication and local PostgreSQL access. No scenario assertions executed. Network permission granted; same code rerun successfully."
+  }
+}
