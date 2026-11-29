@@ -1,0 +1,338 @@
+{
+  "phase": 5,
+  "localDate": "2026-11-29",
+  "runs": [
+    {
+      "start": "2026-11-29T13:56:08.1085322+08:00",
+      "finish": "2026-11-29T13:58:27.2454596+08:00",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"GET\", route: \"/api/v1/borrowings/999999\", rawBody: null, status: 404)",
+          "outcome": "Passed",
+          "duration": "00:00:03.5630184"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Migrated_fixture_exposes_deterministic_related_records_through_real_pipeline",
+          "outcome": "Passed",
+          "duration": "00:00:12.9604725"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"DELETE\", route: \"/api/v1/equipment\", rawBody: null, status: 405)",
+          "outcome": "Passed",
+          "duration": "00:00:02.8265930"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E05_Stale_checkout_conflicts_and_database_rejects_second_active_item_holder",
+          "outcome": "Passed",
+          "duration": "00:00:20.2603521"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Direct_PostgreSQL_bypass_still_enforces_foreign_keys_and_date_status_checks(kind: \"date\", sqlState: \"23514\", constraint: \"CK_Borrowings_ExpectedAfterCheckout\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.0753132"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Business_and_reference_rejections_preserve_all_rows(kind: \"missing-student\", batch: False, status: 404)",
+          "outcome": "Passed",
+          "duration": "00:00:03.5044788"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E01_Normalized_create_update_duplicates_are_rejected_by_API_and_actual_PostgreSQL",
+          "outcome": "Passed",
+          "duration": "00:00:06.4649806"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Direct_PostgreSQL_bypass_still_enforces_foreign_keys_and_date_status_checks(kind: \"return-state\", sqlState: \"23514\", constraint: \"CK_Borrowings_ReturnStatus\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.5933823"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/students\", rawBody: \"{\", status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.7454340"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"GET\", route: \"/api/v1/borrowings?sort=Invalid\", rawBody: null, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.8291436"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U09_Search_filters_sorts_combination_reset_and_equal_date_ties_have_exact_membership_order",
+          "outcome": "Passed",
+          "duration": "00:00:12.8059961"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Business_and_reference_rejections_preserve_all_rows(kind: \"unavailable\", batch: True, status: 409)",
+          "outcome": "Passed",
+          "duration": "00:00:04.1491793"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U16_Equipment_edit_keeps_unavailable_state_and_original_active_relationship",
+          "outcome": "Passed",
+          "duration": "00:00:08.5733073"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/borrowings\", rawBody: \"{\\\"studentId\\\":\\\"wrong\\\"}\", status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.0998461"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Business_and_reference_rejections_preserve_all_rows(kind: \"today\", batch: False, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.9922090"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.TransportFailureTests.E07a_Unreachable_transport_has_no_HTTP_response_and_is_distinct_from_server_status",
+          "outcome": "Passed",
+          "duration": "00:00:00.2234897"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Business_and_reference_rejections_preserve_all_rows(kind: \"restricted\", batch: False, status: 409)",
+          "outcome": "Passed",
+          "duration": "00:00:03.8036549"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Direct_PostgreSQL_bypass_still_enforces_foreign_keys_and_date_status_checks(kind: \"student-fk\", sqlState: \"23503\", constraint: \"FK_Borrowings_Students_StudentId\")",
+          "outcome": "Passed",
+          "duration": "00:00:03.1145296"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E02_Exactly_three_succeeds_and_over_limit_rejects_without_partial_state(studentNumber: \"ST-100\", batch: True, expectedStatus: 201)",
+          "outcome": "Passed",
+          "duration": "00:00:04.3920227"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U07_Student_history_preserves_active_returned_dates_and_distinguishes_empty_from_missing",
+          "outcome": "Passed",
+          "duration": "00:00:08.5880974"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/checkout-requests\", rawBody: \"{\\\"studentId\\\":\\\"@S4\\\",\\\"equipmentIds\\\":[\\\"@E2\\\"],\"\u00b7\u00b7\u00b7, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:05.7678866"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/equipment\", rawBody: \"{\\\"equipmentCode\\\":\\\"EQ-008\\\",\\\"name\\\":\\\" \\\"}\", status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.0793442"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U08_Equipment_histories_keep_exact_associations_and_empty_missing_semantics",
+          "outcome": "Passed",
+          "duration": "00:00:20.3690229"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"GET\", route: \"/api/v1/missing-route\", rawBody: null, status: 404)",
+          "outcome": "Passed",
+          "duration": "00:00:03.9252631"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E02_Exactly_three_succeeds_and_over_limit_rejects_without_partial_state(studentNumber: \"ST-300\", batch: True, expectedStatus: 409)",
+          "outcome": "Passed",
+          "duration": "00:00:04.2271992"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"GET\", route: \"/api/v1/borrowings?direction=Invalid\", rawBody: null, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:02.5974637"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/students\", rawBody: \"{\\\"studentNumber\\\":\\\"ST-500\\\",\\\"fullName\\\":\\\" \\\"}\", status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:02.5668683"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.OpenApiConsistencyTests.Required_fields_nulls_query_enums_statuses_and_Location_headers_match_published_contract",
+          "outcome": "Passed",
+          "duration": "00:00:00.2194961"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U12_Registration_returns_generated_identity_location_defaults_and_durable_student",
+          "outcome": "Passed",
+          "duration": "00:00:05.6547936"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Checkout_validation_and_persisted_dates_use_injected_clock_instead_of_machine_date",
+          "outcome": "Passed",
+          "duration": "00:00:07.8438928"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U13_Search_and_edit_preserve_student_identity_and_active_returned_relationships",
+          "outcome": "Passed",
+          "duration": "00:00:12.1231750"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E06_Clear_optional_fields_and_reject_blank_duplicate_or_protected_updates_without_history_changes",
+          "outcome": "Passed",
+          "duration": "00:00:12.9895768"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U15_Equipment_registration_has_location_default_and_duplicate_rejection_without_writes",
+          "outcome": "Passed",
+          "duration": "00:00:06.5972376"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E04_Second_insert_fault_proves_first_write_was_visible_and_all_application_rows_rollback",
+          "outcome": "Passed",
+          "duration": "00:00:04.7341241"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.OpenApiConsistencyTests.Served_contract_matches_checked_in_document_and_all_sixteen_registered_method_route_pairs",
+          "outcome": "Passed",
+          "duration": "00:00:12.7357283"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E02_Exactly_three_succeeds_and_over_limit_rejects_without_partial_state(studentNumber: \"ST-300\", batch: False, expectedStatus: 201)",
+          "outcome": "Passed",
+          "duration": "00:00:04.7572430"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/checkout-requests\", rawBody: \"{\\\"studentId\\\":\\\"@S4\\\",\\\"equipmentIds\\\":[\\\"@E2\\\",\\\"\u00b7\u00b7\u00b7, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.0956687"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U02_Available_filter_includes_only_E2_E3_E6_E7_then_none",
+          "outcome": "Passed",
+          "duration": "00:00:12.9794082"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.TransportFailureTests.E07b_Reachable_API_fault_returns_safe_500_and_client_reports_server_failure_without_partial_rows",
+          "outcome": "Passed",
+          "duration": "00:00:08.7653469"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"POST\", route: \"/api/v1/borrowings\", rawBody: \"{\\\"studentId\\\":\\\"@S4\\\",\\\"equipmentId\\\":\\\"@E2\\\",\\\"e\"\u00b7\u00b7\u00b7, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:04.6220863"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Independent_scenarios_do_not_share_rows_and_reset_restores_the_same_fixture",
+          "outcome": "Passed",
+          "duration": "00:00:08.2571838"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows(method: \"GET\", route: \"/api/v1/borrowings?status=Invalid\", rawBody: null, status: 400)",
+          "outcome": "Passed",
+          "duration": "00:00:03.5180894"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U14_Restriction_blocks_issue_but_allows_return_and_permit_restores_issue",
+          "outcome": "Passed",
+          "duration": "00:00:11.4331531"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U03_Single_checkout_has_location_correct_dates_relationships_and_atomic_persisted_state",
+          "outcome": "Passed",
+          "duration": "00:00:05.0691560"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Direct_PostgreSQL_bypass_still_enforces_foreign_keys_and_date_status_checks(kind: \"equipment-fk\", sqlState: \"23503\", constraint: \"FK_Borrowings_Equipment_EquipmentId\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.9747923"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U06_Batch_checkout_persists_both_distinct_loans_and_item_states_with_no_other_changes",
+          "outcome": "Passed",
+          "duration": "00:00:07.6624777"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.TransportFailureTests.E07c_Lost_ack_is_unknown_no_retry_until_readback_and_actual_PG_state_is_checked(commitBeforeLosingAcknowledgement: True)",
+          "outcome": "Passed",
+          "duration": "00:00:12.7536037"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U04_Active_list_has_exact_seeded_loan_ids_students_and_equipment_without_returned_item",
+          "outcome": "Passed",
+          "duration": "00:00:06.9015034"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U05_Return_keeps_original_identity_dates_and_history_and_repeat_is_unchanged_conflict",
+          "outcome": "Passed",
+          "duration": "00:00:06.8655812"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U01_Catalog_matches_all_seeded_ids_names_and_availability_then_empty",
+          "outcome": "Passed",
+          "duration": "00:00:06.8893856"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.TransportFailureTests.E07c_Lost_ack_is_unknown_no_retry_until_readback_and_actual_PG_state_is_checked(commitBeforeLosingAcknowledgement: False)",
+          "outcome": "Passed",
+          "duration": "00:00:07.5986476"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.PersistenceRestartTests.E08_Fresh_contexts_and_an_actual_API_process_restart_preserve_created_records_and_returned_history",
+          "outcome": "Passed",
+          "duration": "00:00:29.1264385"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.EdgeCaseTests.E03_Business_and_reference_rejections_preserve_all_rows(kind: \"missing-item\", batch: True, status: 404)",
+          "outcome": "Passed",
+          "duration": "00:00:03.9362769"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-29T13:58:27.7780361+08:00",
+      "finish": "2026-11-29T13:58:30.6192439+08:00",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.DemonstrateSuccessfulBorrowing",
+          "outcome": "Passed",
+          "duration": "00:00:00.0045556"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0010163"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.5776130"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentHasThreeActiveBorrowings_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0036403"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WithAvailableEquipment_ReturnsTrue",
+          "outcome": "Passed",
+          "duration": "00:00:00.0014222"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentIsUnavailable_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0010829"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentIsNotAllowed_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0009458"
+        }
+      ]
+    }
+  ],
+  "contractChecks": [
+    {
+      "result": "request/response required and nullable fields, strict properties, batch distinct/minimum, query enums/defaults, 16 operation status sets, error schemas, path parameters and create Location headers match required contracts"
+    },
+    {
+      "result": "served JSON equals checked-in OpenAPI; all 16 required methods/routes exactly match real endpoint metadata",
+      "operationCount": 16,
+      "registeredCount": 16
+    }
+  ],
+  "capturedExchangesInRun": 184,
+  "schemaScope": "Vocabulary actually used by checked-in OpenAPI 3.0 schemas: refs, required/optional/nullable properties, strict objects, arrays/minimum/uniqueness, int32, Boolean, strings, date format and enums. Not a general OpenAPI conformance validator.",
+  "manualAcceptance": "MA6-01 and MA6-02 passed; see phase5-observations.json and phase5-manual-api.json",
+  "manualCleanup": "Generated manual database dropped and all owned API processes stopped; test harness exited successfully."
+}

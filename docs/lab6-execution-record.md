@@ -157,6 +157,72 @@ application defect was observed by this phase's executed checks.
 OpenAPI consistency and MA6-01/02 remain pending. The final `lab6-submitted` tag
 must not be created until remaining acceptance/documentation phases complete.
 
+## Phase 5 - contract review and supervised manual acceptance
+
+Executed automated review November 29, 2026. Added two identifiable checks:
+
+- `OpenApiConsistencyTests.Served_contract_matches_checked_in_document_and_all_sixteen_registered_method_route_pairs`:
+  real `/openapi/v1.json` returned 200 and equals checked-in JSON. All 16 required
+  IDs/methods/routes match the actual ASP.NET Core endpoint metadata exactly.
+- `Required_fields_nulls_query_enums_statuses_and_Location_headers_match_published_contract`:
+  verifies required versus optional/nullable fields, strict properties, dates,
+  batch shape, query enums/defaults, status sets, safe error references, required
+  path ID parameters and Location headers on single-resource creation. Optional
+  response contact/description remain optional as the supplied reference permits;
+  PUT requires those fields and null clears them.
+
+`ApiCheck` now validates actual response bodies and successful request bodies
+against the schema vocabulary used by this OpenAPI document. It explicitly
+checks references, required/optional/nullable properties, strict objects, arrays,
+minimum/distinct items, int32, Boolean, strings, dates and enums. This is a
+targeted contract assertion helper, not a general-purpose OpenAPI validator.
+
+Full regression: **53 integration executions plus seven legacy tests passed**,
+zero failed/skipped: **60/60**. All prior TC6 assertions remained enabled. No
+production behavior or contract correction was needed by this review. Evidence:
+[actual test results and contract events](evidence/lab6/phase5-results.json).
+Raw TRX remains locally in ignored `TestResults/phase5/`.
+
+The [manual harness](../scripts/lab6/README.md) has independently retrieved API
+equipment/students/OpenAPI with the desktop closed, then launched the desktop
+without database configuration. The proxy introduces a real eight-second wait
+for UI observations and can control API stop/failure/recovery and independent
+update. It automates environment setup and captures HTTP/database evidence only;
+it sends no UI input and does not infer manual success from wire responses.
+
+MA6-01/02 were completed by Yosef Xerxes S. Nacasabog on November 29, 2026,
+supervised through this chat. The student confirmed delayed loading/window
+responsiveness and data return, connection-error feedback, recovery, and the
+independent Camera update after Refresh. The supplied screenshot confirms the
+distinct received-server-error message. No UI input was automated.
+
+The proxy recorded approximately eight-second delayed HTTP 200 responses, no
+HTTP response when the API was stopped, actual safe 500 with its database address
+invalid, and successful recovery. Before desktop launch, equipment/students/
+OpenAPI requests succeeded independently. The desktop had no database connection
+configuration. An independent PUT returned 200, and a later desktop GET contained
+the exact edited Camera name/description confirmed visually by the student.
+
+Fresh PostgreSQL comparison confirmed the read-only stage matched the initial
+fixture exactly; only the independent EQ-001 name/description edit changed rows.
+Final readback matched that expected state. All owned API processes stopped, the
+desktop closed and the generated manual database was dropped. The harness exited
+successfully and its disposable local PostgreSQL cluster was shut down.
+
+Evidence: [completed manual record](lab6-manual-acceptance.md),
+[five student observations](evidence/lab6/phase5-observations.json),
+[actual HTTP/process/database captures](evidence/lab6/phase5-manual-api.json),
+[targeted server-error screenshot](evidence/lab6/MA6-01-server-error.png).
+The harness status does not infer a UI pass: student confirmations are separate.
+The final evidence audit also compares the pre-update snapshot against the initial
+fixture; the reproducible harness explicitly enforces that guard before updates.
+That guard was verified against the actual captured states, without replaying UI
+actions or claiming another manual execution.
+
+No production behavior correction or unresolved defect was observed in Phase 5.
+OpenAPI/source review, full 60-test regression, both manual checks and cleanup
+passed. Final submission audit/documentation and `lab6-submitted` remain Phase 6.
+
 ## Remaining execution record
 
 | Required objectives | Status | Planned phase |
@@ -164,7 +230,6 @@ must not be created until remaining acceptance/documentation phases complete.
 | TC6-U01/U02/U12-U16 | Passed, seven identifiable enabled scenario tests | 2 complete |
 | TC6-U03-U09 | Passed, seven identifiable enabled scenario tests | 3 complete |
 | TC6-E01-E08 | Passed, eight objectives with 34 enabled individual/parameterized executions; real restart evidenced | 4 complete |
-| MA6-01/02 | Not Run | 5 |
+| MA6-01/02 | Passed, actual student observations plus HTTP/DB/source evidence and cleanup | 5 complete |
 
-Later phases must record actual MA6 observations, OpenAPI consistency results,
-any resulting defect/correction/retest evidence and final revision references.
+Remaining work: final deliverable audit/documentation and submission revision/tag.

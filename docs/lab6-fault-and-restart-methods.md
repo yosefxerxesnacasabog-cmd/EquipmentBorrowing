@@ -59,7 +59,8 @@ client or reference Avalonia merely to test HTTP behavior.
 Acknowledgement loss is simulated; these tests do not claim a physically severed
 PostgreSQL commit acknowledgement. The actual API/database writes and independent
 readback in each case establish the persisted state, while the handler establishes
-the client's uncertainty and retry behavior. Full UI feedback remains MA6 work.
+the client's uncertainty and retry behavior. Actual UI feedback is separately
+recorded in [supervised manual acceptance](lab6-manual-acceptance.md).
 
 ## Actual API process restart (TC6-E08)
 

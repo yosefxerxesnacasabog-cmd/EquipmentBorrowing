@@ -36,14 +36,25 @@ of the workstation date. Each scenario has a fresh database and each persisted
 snapshot a separate non-pooled connection. Call `ResetAsync` between subcases
 that need the original fixture. TestServer proves real ASP.NET Core routing and
 HTTP handling; it does not prove a real API process restart or desktop behavior.
-Those require the later TC6-E08 and MA6 checks.
+Those are separately verified by the TC6-E08 process harness and supervised MA6 checks.
 
-**Current status:** Phases 1-4 complete. All 22 automated objectives
+**Current status:** Phases 1-5 complete. All 22 automated objectives
 (TC6-U01-U09/U12-U16 and TC6-E01-E08) have passing enabled assertions:
-58 tests passed, zero failed/skipped (parameterized cases plus three fixture
-checks and seven legacy tests). All 16 APIs use the actual HTTP pipeline.
-TC6-E08 includes an actual API process restart. OpenAPI consistency and
-MA6-01/02 remain pending; Lab 6 is not yet the final submission.
+60 test executions passed, zero failed/skipped (including parameterized cases,
+three fixture checks, two contract checks and seven legacy tests).
+All 16 APIs use the actual HTTP pipeline.
+TC6-E08 includes an actual API process restart. OpenAPI consistency passed in
+Phase 5; MA6-01/02 student observations and final readback also passed.
+Phase 6 final audit/documentation and submission tag remain pending.
+
+Phase 5 verification: two OpenAPI consistency tests and the full 60-test suite passed.
+Successful request/actual response bodies are now checked against the schema
+vocabulary used by the served OpenAPI document. The document matches the
+checked-in JSON and all 16 real route/method registrations. This custom check
+does not claim full general-purpose OpenAPI validator conformance.
+MA6 observations, screenshot, wire captures and cleanup are complete; see
+[supervised manual checks](docs/lab6-manual-acceptance.md) and
+[environment reproduction](scripts/lab6/README.md).
 See [execution and diagnostics](docs/lab6-execution-record.md),
 [incremental traceability](docs/lab6-traceability.md) and
 [Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json) and

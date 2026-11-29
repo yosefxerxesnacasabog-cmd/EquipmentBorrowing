@@ -85,5 +85,13 @@ All 22 automated objectives and 16 API operations have executed evidence. The
 compilation correction and full regression: 58 passed, zero failed/skipped.
 [Phase 4 outcomes and actual process lifecycle](evidence/lab6/phase4-results.json)
 supplement earlier [use-case operation coverage](evidence/lab6/phase3-results.json).
-Machine-readable OpenAPI consistency and MA6-01/02 remain pending. No
-`lab6-submitted` tag exists yet.
+Phase 5 OpenAPI consistency passed: two dedicated methods in
+[OpenApiConsistencyTests](../tests/EquipmentBorrowing.IntegrationTests/OpenApiConsistencyTests.cs)
+and schema checks of actual exchanges in
+[OpenApiContract](../tests/EquipmentBorrowing.IntegrationTests/Fixtures/OpenApiContract.cs).
+The [60/60 regression results](evidence/lab6/phase5-results.json) include all
+earlier TC6 checks. MA6-01/02 passed with student observations and final fresh
+database comparison in [manual acceptance](lab6-manual-acceptance.md).
+Supporting evidence: [student confirmations](evidence/lab6/phase5-observations.json),
+[actual manual-environment API/desktop/DB captures](evidence/lab6/phase5-manual-api.json).
+No `lab6-submitted` tag exists yet; final audit/tagging is Phase 6.

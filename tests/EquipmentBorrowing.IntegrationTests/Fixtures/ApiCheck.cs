@@ -27,6 +27,7 @@ internal sealed class ApiCheck(Scenario scenario, ITestOutputHelper output, Http
         }));
         Assert.Equal(expected, response.StatusCode);
         Assert.StartsWith("application/json", response.Content.Headers.ContentType?.MediaType);
+        OpenApiContract.AssertExchange(method, route, (int)response.StatusCode, body, value);
         if (method == HttpMethod.Get || (int)expected >= 400) Unchanged(before, after);
         if ((int)expected >= 400)
         {

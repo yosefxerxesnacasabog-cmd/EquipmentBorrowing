@@ -17,7 +17,7 @@ for Lab 6. The final Lab 6 tag will be `lab6-submitted` only after completion.
 | 2 | TC6-U01/U02/U12–U16: catalog, availability, registration, editing, eligibility | Complete: seven scenarios passed; full current suite 17/17 passed; [execution](lab6-execution-record.md#phase-2---catalog-and-management) |
 | 3 | TC6-U03–U09: checkout, return, histories, queries | Complete: seven additional scenarios passed; full current suite 24/24 passed; [execution](lab6-execution-record.md#phase-3---borrowing-workflows-and-queries) |
 | 4 | TC6-E01–E08: edge/failure/constraints/rollback/transport/persistence/restart | Complete: all eight objectives passed (34 parameterized/individual executions); full suite 58/58; [execution](lab6-execution-record.md#phase-4---edge-failure-and-recovery-verification) |
-| 5 | MA6-01/02, defect corrections and affected/broader regression | Not run |
+| 5 | MA6-01/02, OpenAPI consistency, defect corrections and regression | Complete: OpenAPI checks and 60/60 regression passed; both supervised manual checks passed with wire/DB evidence and cleanup |
 | 6 | Completed UC/BR/API/TC6/test/results/evidence matrices, final README and tag | Pending |
 
 These are meaningful development groups, not a required commit count. A defect
@@ -56,4 +56,5 @@ service behavior and do not prove PostgreSQL, routing or transactional behavior.
 The three Phase 1 infrastructure tests verify migrations/seed relationships,
 cross-scenario isolation/reset and fixed-date validation/checkout/return using
 fresh persisted state. All 22 automated TC6 objectives are now mapped and passed
-through Phase 4; OpenAPI consistency and both MA6 checks remain pending.
+through Phase 4; OpenAPI consistency and both supervised MA6 checks passed
+in Phase 5. Final documentation audit and the Lab 6 submission tag remain.

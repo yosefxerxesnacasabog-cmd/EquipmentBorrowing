@@ -1,0 +1,60 @@
+{
+  "localDate": "2026-11-29",
+  "timeZone": "Asia/Manila",
+  "source": "Student confirmation in this chat; no automated UI input",
+  "observations": [
+    {
+      "manualCase": "MA6-01",
+      "step": "Delayed loading and responsiveness",
+      "prompt": "Equipment -> Refresh/retry; observe Loading for about eight seconds, move/resize window, confirm equipment returns",
+      "studentResponse": "yes",
+      "status": "Passed",
+      "machineEvidence": "phase5-manual-api.json records eight-second delayed equipment requests with HTTP 200"
+    },
+    {
+      "manualCase": "MA6-01",
+      "step": "Unreachable API feedback",
+      "prompt": "After API stop, Equipment -> Refresh/retry shows Cannot reach the API or clear connection error",
+      "studentResponse": "yes",
+      "status": "Passed",
+      "machineEvidence": "phase5-manual-api.json: API stopped and desktop request received no HTTP response"
+    },
+    {
+      "manualCase": "MA6-01",
+      "step": "Received server error differs from unreachable API",
+      "studentResponse": "User supplied screenshot showing: The server could not load records from the database. Try again later.",
+      "status": "Passed",
+      "machineEvidence": "phase5-manual-api.json: reachable API with invalid database address returned HTTP 500",
+      "screenshot": "MA6-01-server-error.png"
+    },
+    {
+      "manualCase": "MA6-01",
+      "step": "Recovery after restoring database configuration",
+      "prompt": "Equipment records return and error disappears after Refresh/retry",
+      "studentResponse": "yep",
+      "status": "Passed",
+      "machineEvidence": "phase5-manual-api.json: recovered API and desktop GET 200"
+    },
+    {
+      "manualCase": "MA6-02",
+      "step": "Independent HTTP update appears on desktop refresh",
+      "prompt": "Equipment -> Refresh/retry displays Camera - Independent HTTP and description MA6-02 cross-client update",
+      "studentResponse": "yes'",
+      "status": "Passed",
+      "machineEvidence": "phase5-manual-api.json: independent PUT 200, fresh PostgreSQL readback and subsequent desktop GET 200 with updated fields"
+    }
+  ],
+  "MA6-01": "Passed: loading/responsiveness, unreachable API, distinct server error, recovery, and fresh database comparison",
+  "MA6-02": "Passed: API alone, OpenAPI consistency, independent update, desktop refresh and HTTP-only source/dependency review",
+  "observer": "Yosef Xerxes S. Nacasabog; confirmations and screenshot supplied in this chat",
+  "finalMachineVerification": {
+    "apiAlone": true,
+    "realEightSecondDelay": true,
+    "noHttpResponseWhenStopped": true,
+    "receivedSafe500": true,
+    "crossClientRefreshObservedInWireData": true,
+    "noUnintendedDatabaseChanges": true,
+    "generatedDatabaseDropped": true,
+    "allStartedApiProcessesStopped": true
+  }
+}
