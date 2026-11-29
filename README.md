@@ -38,18 +38,26 @@ that need the original fixture. TestServer proves real ASP.NET Core routing and
 HTTP handling; it does not prove a real API process restart or desktop behavior.
 Those require the later TC6-E08 and MA6 checks.
 
-**Current status:** Phases 1 and 2 complete. Seven mapped scenarios
-(TC6-U01/U02/U12-U16), three fixture checks and seven legacy tests passed:
-17 passed, zero failed/skipped. The remaining TC6 objectives and MA6-01/02
-are pending; old Lab 5 results do not substitute for their execution.
+**Current status:** Phases 1-3 complete. All 14 mapped use-case scenarios
+(TC6-U01-U09/U12-U16), three fixture checks and seven legacy tests passed:
+24 passed, zero failed/skipped. All 16 APIs are exercised through the actual
+HTTP pipeline. TC6-E01-E08, OpenAPI consistency and MA6-01/02 remain pending;
+old Lab 5 results do not substitute for their execution.
 See [execution and diagnostics](docs/lab6-execution-record.md),
 [incremental traceability](docs/lab6-traceability.md) and
-[actual Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json).
+[Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json) and
+[Phase 3 HTTP/database captures](docs/evidence/lab6/phase3-http-evidence.json).
 
 Run only Phase 2 scenarios with:
 
 ```powershell
 dotnet test tests/EquipmentBorrowing.IntegrationTests --filter FullyQualifiedName~CatalogManagementTests
+```
+
+Run only Phase 3 borrowing scenarios with:
+
+```powershell
+dotnet test tests/EquipmentBorrowing.IntegrationTests --filter FullyQualifiedName~BorrowingWorkflowTests
 ```
 
 # Laboratory Activity 5 — API integration and acceptance

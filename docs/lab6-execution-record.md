@@ -77,12 +77,48 @@ After network permission was granted, the same compiled code ran successfully.
 The two aborted TRX files are retained locally in `TestResults/phase2/`.
 No application defect or disabled assertion was required for this correction.
 
+## Phase 3 - borrowing workflows and queries
+
+Executed November 29, 2026 (Asia/Manila), using the same isolated PostgreSQL 18.6
+and fixed D = November 10 fixture. All scenarios use the real ASP.NET Core
+pipeline. Every GET and mutation has a fresh before/after PostgreSQL snapshot.
+API IDs are resolved from the fixture API or fresh related rows, not assumed.
+
+| Scenario / actual method in `BorrowingWorkflowTests` | Expected and observed | Result |
+| --- | --- | --- |
+| TC6-U03 / `U03_Single_checkout_has_location_correct_dates_relationships_and_atomic_persisted_state` | POST S4/E2 due D+2 returns 201 with generated ID/Location; GET 200 matches. Fresh row has exact student/item references, Active, borrowed D, expected D+2, null actual return; E2 unavailable. Whole snapshot differs only by that new row and E2 availability. | Passed |
+| TC6-U04 / `U04_Active_list_has_exact_seeded_loan_ids_students_and_equipment_without_returned_item` | GET status=Active 200 returns exactly E1/E4/E5 loan IDs, Ada/Cara associations and nested fields. Returned E3 excluded; fresh snapshot unchanged. | Passed |
+| TC6-U05 / `U05_Return_keeps_original_identity_dates_and_history_and_repeat_is_unchanged_conflict` | Return S1/E1 200 retains original ID/checkout/due dates; Returned/actual D and E1 available. GET same ID 200 matches. Only return fields/availability change; repeat return 409 changes no rows. | Passed |
+| TC6-U06 / `U06_Batch_checkout_persists_both_distinct_loans_and_item_states_with_no_other_changes` | Batch S4 E2/E6 returns 201 with two distinct generated IDs and requested relationships/dates. Both fresh rows Active and both items unavailable; whole snapshot preserves all other rows. GET each new loan 200 matches. | Passed |
+| TC6-U07 / `U07_Student_history_preserves_active_returned_dates_and_distinguishes_empty_from_missing` | GET S1 200; history has exactly E1 Active/E3 Returned, correct dates, IDs/nested fields. S4 history 200 `[]`; absent student/detail-history both 404. All reads preserve state. | Passed |
+| TC6-U08 / `U08_Equipment_histories_keep_exact_associations_and_empty_missing_semantics` | GET E1/E3/E2 details 200; histories show E1 Active/S1, E3 Returned/S1, E2 empty. Exact original relationships/nested data verified against fresh rows. Absent item detail/history 404. No writes. | Passed |
+| TC6-U09 / `U09_Search_filters_sorts_combination_reset_and_equal_date_ties_have_exact_membership_order` | Partial mixed-case student name/number/item name, All/Active/Returned, both date sorts asc/desc, combined criteria, clearing parameters and no match all return 200 with exact expected IDs. Tied dates use ascending ID for both directions; GETs preserve all rows. | Passed |
+
+Full regression: **17 integration tests passed** (14 TC6 use-case scenarios and
+three infrastructure checks), **seven legacy tests passed**, zero failed/skipped.
+This completes 14 of 22 required automated objectives. All 16 API operations now
+have actual HTTP captures; full edge-case and OpenAPI consistency checks remain.
+Cleanup verified zero generated databases. No business implementation defect was
+found or production code changed in this phase.
+
+Evidence: [actual test results and operation coverage](evidence/lab6/phase3-results.json)
+and [Phase 3 request/response and PostgreSQL captures](evidence/lab6/phase3-http-evidence.json).
+Raw TRX remains in ignored `TestResults/phase3/`. Expected mutation snapshots
+allow only the new requested loan(s)/availability, or original loan return fields,
+so successful HTTP status alone is not treated as proof of consistent state.
+
+Test-harness adjustment: API-11 returns a batch object without a Location header;
+the helper now asserts that published contract. It still requires and verifies
+Location for single-resource creates. Initial build analyzer suggestions about
+collection membership were corrected to `Assert.Contains` before execution;
+the executed rebuild reported no warnings. No assertions were disabled.
+
 ## Remaining execution record
 
 | Required objectives | Status | Planned phase |
 | --- | --- | --- |
 | TC6-U01/U02/U12-U16 | Passed, seven identifiable enabled scenario tests | 2 complete |
-| TC6-U03-U09 | Not Run as mapped TC6 scenarios | 3 |
+| TC6-U03-U09 | Passed, seven identifiable enabled scenario tests | 3 complete |
 | TC6-E01-E08 | Not Run | 4 |
 | MA6-01/02 | Not Run | 5 |
 

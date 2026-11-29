@@ -33,7 +33,14 @@ internal sealed class ApiCheck(Scenario scenario, ITestOutputHelper output)
             Assert.False(string.IsNullOrWhiteSpace(value.GetProperty("code").GetString()));
             Assert.False(string.IsNullOrWhiteSpace(value.GetProperty("message").GetString()));
         }
-        if (expected == HttpStatusCode.Created)
+        if (expected == HttpStatusCode.Created && route == "/api/v1/checkout-requests")
+        {
+            // The published batch contract returns a collection, not one resource
+            // Location. Single-resource creation still requires Location below.
+            Assert.Null(response.Headers.Location);
+            Assert.Equal(JsonValueKind.Array, value.GetProperty("borrowings").ValueKind);
+        }
+        else if (expected == HttpStatusCode.Created)
         {
             var resource = route.Split('/').Last();
             var location = response.Headers.Location;

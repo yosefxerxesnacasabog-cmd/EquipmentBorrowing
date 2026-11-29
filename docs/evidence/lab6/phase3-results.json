@@ -1,0 +1,269 @@
+{
+  "phase": 3,
+  "localDate": "2026-11-29",
+  "fixedLocalDate": "2026-11-10",
+  "timeZone": "UTC+08",
+  "runs": [
+    {
+      "start": "2026-11-29T10:18:13.8728354+08:00",
+      "finish": "2026-11-29T10:19:11.4366726+08:00",
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U15_Equipment_registration_has_location_default_and_duplicate_rejection_without_writes",
+          "outcome": "Passed",
+          "duration": "00:00:04.8755260"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U05_Return_keeps_original_identity_dates_and_history_and_repeat_is_unchanged_conflict",
+          "outcome": "Passed",
+          "duration": "00:00:04.9579506"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U14_Restriction_blocks_issue_but_allows_return_and_permit_restores_issue",
+          "outcome": "Passed",
+          "duration": "00:00:08.8680171"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U06_Batch_checkout_persists_both_distinct_loans_and_item_states_with_no_other_changes",
+          "outcome": "Passed",
+          "duration": "00:00:05.8230164"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Independent_scenarios_do_not_share_rows_and_reset_restores_the_same_fixture",
+          "outcome": "Passed",
+          "duration": "00:00:08.0090978"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U01_Catalog_matches_all_seeded_ids_names_and_availability_then_empty",
+          "outcome": "Passed",
+          "duration": "00:00:04.9277612"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U08_Equipment_histories_keep_exact_associations_and_empty_missing_semantics",
+          "outcome": "Passed",
+          "duration": "00:00:17.8829749"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U02_Available_filter_includes_only_E2_E3_E6_E7_then_none",
+          "outcome": "Passed",
+          "duration": "00:00:10.5830718"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U07_Student_history_preserves_active_returned_dates_and_distinguishes_empty_from_missing",
+          "outcome": "Passed",
+          "duration": "00:00:05.7294877"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U12_Registration_returns_generated_identity_location_defaults_and_durable_student",
+          "outcome": "Passed",
+          "duration": "00:00:03.5097939"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Checkout_validation_and_persisted_dates_use_injected_clock_instead_of_machine_date",
+          "outcome": "Passed",
+          "duration": "00:00:05.5465001"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.FixtureVerificationTests.Migrated_fixture_exposes_deterministic_related_records_through_real_pipeline",
+          "outcome": "Passed",
+          "duration": "00:00:10.4026257"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U03_Single_checkout_has_location_correct_dates_relationships_and_atomic_persisted_state",
+          "outcome": "Passed",
+          "duration": "00:00:04.1932006"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U09_Search_filters_sorts_combination_reset_and_equal_date_ties_have_exact_membership_order",
+          "outcome": "Passed",
+          "duration": "00:00:11.2472637"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U16_Equipment_edit_keeps_unavailable_state_and_original_active_relationship",
+          "outcome": "Passed",
+          "duration": "00:00:06.4393033"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.BorrowingWorkflowTests.U04_Active_list_has_exact_seeded_loan_ids_students_and_equipment_without_returned_item",
+          "outcome": "Passed",
+          "duration": "00:00:05.4761295"
+        },
+        {
+          "name": "EquipmentBorrowing.IntegrationTests.CatalogManagementTests.U13_Search_and_edit_preserve_student_identity_and_active_returned_relationships",
+          "outcome": "Passed",
+          "duration": "00:00:08.7358008"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-29T10:19:15.1544013+08:00",
+      "finish": "2026-11-29T10:19:17.2975068+08:00",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "tests": [
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentHasThreeActiveBorrowings_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0027657"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentIsUnavailable_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0011862"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentIsNotAllowed_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0012183"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.DemonstrateSuccessfulBorrowing",
+          "outcome": "Passed",
+          "duration": "00:00:00.0035311"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WithAvailableEquipment_ReturnsTrue",
+          "outcome": "Passed",
+          "duration": "00:00:00.0012862"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenEquipmentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.4215745"
+        },
+        {
+          "name": "EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.BorrowEquipmentAsync_WhenStudentDoesNotExist_ReturnsFalse",
+          "outcome": "Passed",
+          "duration": "00:00:00.0007058"
+        }
+      ]
+    }
+  ],
+  "remainingGeneratedDatabases": 0,
+  "apiCoverageFromCurrentRun": {
+    "API-01": {
+      "method": "GET",
+      "route": "/api/v1/equipment",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-08": {
+      "method": "POST",
+      "route": "/api/v1/equipment",
+      "observedStatuses": [
+        201,
+        409
+      ]
+    },
+    "API-02": {
+      "method": "GET",
+      "route": "/api/v1/students",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-04": {
+      "method": "POST",
+      "route": "/api/v1/students",
+      "observedStatuses": [
+        201
+      ]
+    },
+    "API-03": {
+      "method": "GET",
+      "route": "/api/v1/students/{id}",
+      "observedStatuses": [
+        200,
+        404
+      ]
+    },
+    "API-05": {
+      "method": "PUT",
+      "route": "/api/v1/students/{id}",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-06": {
+      "method": "PATCH",
+      "route": "/api/v1/students/{id}/eligibility",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-07": {
+      "method": "GET",
+      "route": "/api/v1/equipment/{id}",
+      "observedStatuses": [
+        200,
+        404
+      ]
+    },
+    "API-09": {
+      "method": "PUT",
+      "route": "/api/v1/equipment/{id}",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-10": {
+      "method": "POST",
+      "route": "/api/v1/borrowings",
+      "observedStatuses": [
+        201,
+        409
+      ]
+    },
+    "API-14": {
+      "method": "GET",
+      "route": "/api/v1/borrowings",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-11": {
+      "method": "POST",
+      "route": "/api/v1/checkout-requests",
+      "observedStatuses": [
+        201
+      ]
+    },
+    "API-12": {
+      "method": "POST",
+      "route": "/api/v1/borrowings/{id}/return",
+      "observedStatuses": [
+        200,
+        409
+      ]
+    },
+    "API-13": {
+      "method": "GET",
+      "route": "/api/v1/borrowings/{id}",
+      "observedStatuses": [
+        200
+      ]
+    },
+    "API-15": {
+      "method": "GET",
+      "route": "/api/v1/students/{id}/borrowings",
+      "observedStatuses": [
+        200,
+        404
+      ]
+    },
+    "API-16": {
+      "method": "GET",
+      "route": "/api/v1/equipment/{id}/borrowings",
+      "observedStatuses": [
+        200,
+        404
+      ]
+    }
+  },
+  "scope": "14 mapped use-case scenarios, 3 fixture checks, 7 legacy tests; edge cases, OpenAPI consistency and manual checks not completed"
+}
