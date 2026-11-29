@@ -113,14 +113,58 @@ Location for single-resource creates. Initial build analyzer suggestions about
 collection membership were corrected to `Assert.Contains` before execution;
 the executed rebuild reported no warnings. No assertions were disabled.
 
+## Phase 4 - edge, failure and recovery verification
+
+Executed November 29, 2026, Asia/Manila, using the same PostgreSQL 18.6/.NET 10
+environment and fixed D = November 10. Every parameterized subcase creates its
+own freshly migrated fixture. No real application database or machine clock
+was modified. The actual production API process is restarted for E08; E07 uses
+the actual desktop transport source with explicitly identified HTTP handlers.
+
+| Objective / actual implementation | Expected and observed | Result |
+| --- | --- | --- |
+| TC6-E01 / `EdgeCaseTests.E01_Normalized_create_update_duplicates_are_rejected_by_API_and_actual_PostgreSQL` | Case/space variants rejected with API 409 for student/item creation and updates. Direct PostgreSQL INSERT/UPDATE bypasses each fail SQLSTATE 23505 at the expected normalized unique index. Independent snapshots unchanged. | Passed |
+| TC6-E02 / `E02_Exactly_three_succeeds_and_over_limit_rejects_without_partial_state` (3 subcases) | Independently reset S3+E2 single and S1+E2/E6 batch return 201, each reaching exactly three active loans with requested availability changes only. S3+two returns 409 with all rows/items unchanged. | Passed |
+| TC6-E03 / `E03_Protocol_rejections_have_safe_expected_status_and_unchanged_fresh_rows` (13), `E03_Business_and_reference_rejections_preserve_all_rows` (5), `E03_Direct_PostgreSQL_bypass_still_enforces_foreign_keys_and_date_status_checks` (4) | Malformed JSON/types/fields/date, duplicate/one-item batch and invalid queries 400; missing resources/routes 404; known-route wrong method 405; restricted/unavailable 409. Safe error objects and fresh snapshots verified. Direct missing-FK and invalid date/status rows rejected by the specified PostgreSQL FK/check constraints (23503/23514), not just API validation. | Passed |
+| TC6-E04 / `E04_Second_insert_fault_proves_first_write_was_visible_and_all_application_rows_rollback` | Actual second INSERT fails after first INSERT observed inside transaction; sequence probe 3. Reachable API safe 500, no internal fault marker. A fresh connection sees the exact original application rows and both items available. Fault objects removed. | Passed |
+| TC6-E05 / `E05_Stale_checkout_conflicts_and_database_rejects_second_active_item_holder` | First client sees E2 available, independent client issues 201. Stale single/batch attempts return 409; other requested item stays available. Direct duplicate active loan rejected at filtered unique index. Exactly one active E2 row; no other changes. | Passed |
+| TC6-E06 / `E06_Clear_optional_fields_and_reject_blank_duplicate_or_protected_updates_without_history_changes` | First populate then clear contact/description; 200 and actual fresh null values. Blank required/protected isAvailable updates 400 and duplicate identifiers 409. Availability/history and all rows stay unchanged on rejection. | Passed |
+| TC6-E07 / `TransportFailureTests.E07a_*`, `E07b_*`, `E07c_*` (two E07c outcomes) | E07a controlled no-response produces connection feedback and no HTTP status. E07b actual API/PostgreSQL fault produces safe 500 and Server feedback, not Unknown/no-response; no partial rows. E07c simulates acknowledgement loss both before forwarding and after real commit. Client reports Unknown, performs no automatic retry and blocks further writes. Independent PostgreSQL read occurs before further action; history matches zero/one actual loan. Only verified non-commit is explicitly retried; final state is exactly one checkout. | Passed |
+| TC6-E08 / `PersistenceRestartTests.E08_Fresh_contexts_and_an_actual_API_process_restart_preserve_created_records_and_returned_history` | Student/item/loan created 201; fresh disposed contexts assert values, IDs/FKs and unavailable item. Return 200 retained with actual D and available item. Real API DLL starts, serves saved state, fully exits, restarts as a different PID. New TCP HTTP GETs return 200 and exact prior student/item/returned-loan/history state; independent PostgreSQL state unchanged. Both child processes stopped. | Passed |
+
+Full regression: **51 integration executions passed** (14 use-case tests,
+34 edge/failure subcases and three fixture checks) and **seven legacy tests
+passed**, zero failed/skipped: **58/58**. All 22 required automated objectives
+have identifiable enabled assertions. Cleanup verified zero generated databases.
+No production business code change or application defect was required in this
+phase; neither passing tests nor doubles are claimed to prove untested UI behavior.
+
+Evidence: [actual outcomes and process lifecycle](evidence/lab6/phase4-results.json),
+[HTTP/PostgreSQL/transport/process captures](evidence/lab6/phase4-evidence.json),
+and [mechanisms and their limits](lab6-fault-and-restart-methods.md). The full run
+captured 183 HTTP operations, 11 independent database diagnostic events, four
+transport events and two real API start/stop pairs. Published Phase 4 artifacts
+contain its 34 new executions; prior phase artifacts retain earlier wire evidence.
+Raw TRX stays locally in ignored `TestResults/phase4/`.
+
+Implementation correction before execution: the first build rejected target-typed
+`new()` for a single `params NpgsqlParameter[]` argument (CS8752). Replaced with
+explicit `new NpgsqlParameter(...)`. Rebuild: zero warnings/errors; subsequent
+full suite passed. This was test code compilation, not a failed application
+operation. No failed test or disabled assertion was hidden. No unresolved
+application defect was observed by this phase's executed checks.
+
+OpenAPI consistency and MA6-01/02 remain pending. The final `lab6-submitted` tag
+must not be created until remaining acceptance/documentation phases complete.
+
 ## Remaining execution record
 
 | Required objectives | Status | Planned phase |
 | --- | --- | --- |
 | TC6-U01/U02/U12-U16 | Passed, seven identifiable enabled scenario tests | 2 complete |
 | TC6-U03-U09 | Passed, seven identifiable enabled scenario tests | 3 complete |
-| TC6-E01-E08 | Not Run | 4 |
+| TC6-E01-E08 | Passed, eight objectives with 34 enabled individual/parameterized executions; real restart evidenced | 4 complete |
 | MA6-01/02 | Not Run | 5 |
 
-Later phases must add the actual test methods, expected/observed results, defect
-references, correction/retest and evidence links for every required scenario.
+Later phases must record actual MA6 observations, OpenAPI consistency results,
+any resulting defect/correction/retest evidence and final revision references.

@@ -13,6 +13,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
     <Using Include="Xunit" />
     <ProjectReference Include="../../src/EquipmentBorrowing.Api/EquipmentBorrowing.Api.csproj" />
+    <Compile Include="../../src/EquipmentBorrowing.Desktop/Api/ApiTransport.cs" Link="Client/ApiTransport.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Fixtures/reset.sql" CopyToOutputDirectory="PreserveNewest" />

@@ -38,15 +38,18 @@ that need the original fixture. TestServer proves real ASP.NET Core routing and
 HTTP handling; it does not prove a real API process restart or desktop behavior.
 Those require the later TC6-E08 and MA6 checks.
 
-**Current status:** Phases 1-3 complete. All 14 mapped use-case scenarios
-(TC6-U01-U09/U12-U16), three fixture checks and seven legacy tests passed:
-24 passed, zero failed/skipped. All 16 APIs are exercised through the actual
-HTTP pipeline. TC6-E01-E08, OpenAPI consistency and MA6-01/02 remain pending;
-old Lab 5 results do not substitute for their execution.
+**Current status:** Phases 1-4 complete. All 22 automated objectives
+(TC6-U01-U09/U12-U16 and TC6-E01-E08) have passing enabled assertions:
+58 tests passed, zero failed/skipped (parameterized cases plus three fixture
+checks and seven legacy tests). All 16 APIs use the actual HTTP pipeline.
+TC6-E08 includes an actual API process restart. OpenAPI consistency and
+MA6-01/02 remain pending; Lab 6 is not yet the final submission.
 See [execution and diagnostics](docs/lab6-execution-record.md),
 [incremental traceability](docs/lab6-traceability.md) and
 [Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json) and
-[Phase 3 HTTP/database captures](docs/evidence/lab6/phase3-http-evidence.json).
+[Phase 3 HTTP/database captures](docs/evidence/lab6/phase3-http-evidence.json),
+[Phase 4 fault/recovery evidence](docs/evidence/lab6/phase4-evidence.json) and
+[fault and restart methods/limits](docs/lab6-fault-and-restart-methods.md).
 
 Run only Phase 2 scenarios with:
 
@@ -59,6 +62,19 @@ Run only Phase 3 borrowing scenarios with:
 ```powershell
 dotnet test tests/EquipmentBorrowing.IntegrationTests --filter FullyQualifiedName~BorrowingWorkflowTests
 ```
+
+Run Phase 4 checks with:
+
+```powershell
+dotnet test tests/EquipmentBorrowing.IntegrationTests --filter "FullyQualifiedName~EdgeCaseTests|FullyQualifiedName~TransportFailureTests|FullyQualifiedName~PersistenceRestartTests"
+```
+
+TC6-E08 starts/stops the built production API DLL on a dynamic loopback port;
+it does not require a manually started API. E07 compile-links the actual desktop
+ApiTransport source. Controlled HTTP doubles simulate no response/lost
+acknowledgement; actual API requests and fresh PostgreSQL reads separately
+establish persisted state. Temporary fault objects exist only inside generated
+test databases and are removed during disposal. See the linked method record.
 
 # Laboratory Activity 5 — API integration and acceptance
 

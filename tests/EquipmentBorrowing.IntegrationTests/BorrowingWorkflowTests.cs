@@ -205,7 +205,7 @@ public sealed class BorrowingWorkflowTests(ITestOutputHelper output)
         ApiCheck.Unchanged(before, await scenario.SnapshotAsync());
     }
 
-    private static void AssertNewCheckout(JsonElement before, JsonElement after, int studentId, int[] itemIds, int[] loanIds)
+    internal static void AssertNewCheckout(JsonElement before, JsonElement after, int studentId, int[] itemIds, int[] loanIds)
     {
         Assert.Equal(itemIds.Length, loanIds.Length);
         Assert.Equal(before.GetProperty("borrowings").GetArrayLength() + loanIds.Length, after.GetProperty("borrowings").GetArrayLength());
@@ -240,7 +240,7 @@ public sealed class BorrowingWorkflowTests(ITestOutputHelper output)
         foreach (var loan in loans.EnumerateArray()) AssertLoanMatchesRows(loan, state);
     }
 
-    private static void AssertLoanMatchesRows(JsonElement loan, JsonElement state)
+    internal static void AssertLoanMatchesRows(JsonElement loan, JsonElement state)
     {
         var row = ApiCheck.Row(state, "borrowings", loan.GetProperty("id").GetInt32());
         var studentId = row.GetProperty("StudentId").GetInt32();

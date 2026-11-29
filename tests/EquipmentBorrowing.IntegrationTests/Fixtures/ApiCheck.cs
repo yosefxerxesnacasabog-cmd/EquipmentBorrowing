@@ -6,21 +6,22 @@ using Xunit.Abstractions;
 
 namespace EquipmentBorrowing.IntegrationTests.Fixtures;
 
-internal sealed class ApiCheck(Scenario scenario, ITestOutputHelper output)
+internal sealed class ApiCheck(Scenario scenario, ITestOutputHelper output, HttpClient? client = null)
 {
-    public async Task<JsonElement> SendAsync(HttpMethod method, string route, HttpStatusCode expected, object? body = null)
+    public async Task<JsonElement> SendAsync(HttpMethod method, string route, HttpStatusCode expected, object? body = null, string? rawBody = null)
     {
         var before = await scenario.SnapshotAsync();
         using var request = new HttpRequestMessage(method, route);
-        if (body is not null) request.Content = JsonContent.Create(body);
-        using var response = await scenario.Client.SendAsync(request);
+        if (rawBody is not null) request.Content = new StringContent(rawBody, System.Text.Encoding.UTF8, "application/json");
+        else if (body is not null) request.Content = JsonContent.Create(body);
+        using var response = await (client ?? scenario.Client).SendAsync(request);
         var text = await response.Content.ReadAsStringAsync();
         using var document = JsonDocument.Parse(text);
         var value = document.RootElement.Clone();
         var after = await scenario.SnapshotAsync();
         output.WriteLine("CAPTURE " + JsonSerializer.Serialize(new
         {
-            method = method.Method, route, request = body,
+            method = method.Method, route, request = rawBody is null ? body : rawBody,
             expectedStatus = (int)expected, observedStatus = (int)response.StatusCode,
             location = response.Headers.Location?.ToString(), response = value, before, after
         }));
@@ -32,6 +33,10 @@ internal sealed class ApiCheck(Scenario scenario, ITestOutputHelper output)
             Assert.Equal(new[] { "code", "message" }, value.EnumerateObject().Select(x => x.Name).Order().ToArray());
             Assert.False(string.IsNullOrWhiteSpace(value.GetProperty("code").GetString()));
             Assert.False(string.IsNullOrWhiteSpace(value.GetProperty("message").GetString()));
+            Assert.DoesNotContain("Npgsql", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("SENSITIVE-FAULT-MARKER", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Password=", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("StackTrace", text, StringComparison.OrdinalIgnoreCase);
         }
         if (expected == HttpStatusCode.Created && route == "/api/v1/checkout-requests")
         {
