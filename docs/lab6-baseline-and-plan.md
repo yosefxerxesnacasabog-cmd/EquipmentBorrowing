@@ -7,7 +7,10 @@ Lab 6 starts from the published `lab5-submitted` tag at
 section to README`). Before creating branch `lab6`, `git ls-remote` confirmed
 that the remote master and tag both pointed to that SHA. Existing commits,
 migrations, source and Lab 5 evidence are preserved. No historical tag is moved
-for Lab 6. The final Lab 6 tag will be `lab6-submitted` only after completion.
+for Lab 6. The completed revision is the commit targeted by `lab6-submitted`:
+resolve it with `git rev-parse 'lab6-submitted^{commit}'` and inspect with
+`git show --no-patch lab6-submitted`. This avoids inventing a historical snapshot
+or embedding a circular hash in the commit that contains this record.
 
 ## Six planned commits
 
@@ -18,7 +21,7 @@ for Lab 6. The final Lab 6 tag will be `lab6-submitted` only after completion.
 | 3 | TC6-U03–U09: checkout, return, histories, queries | Complete: seven additional scenarios passed; full current suite 24/24 passed; [execution](lab6-execution-record.md#phase-3---borrowing-workflows-and-queries) |
 | 4 | TC6-E01–E08: edge/failure/constraints/rollback/transport/persistence/restart | Complete: all eight objectives passed (34 parameterized/individual executions); full suite 58/58; [execution](lab6-execution-record.md#phase-4---edge-failure-and-recovery-verification) |
 | 5 | MA6-01/02, OpenAPI consistency, defect corrections and regression | Complete: OpenAPI checks and 60/60 regression passed; both supervised manual checks passed with wire/DB evidence and cleanup |
-| 6 | Completed UC/BR/API/TC6/test/results/evidence matrices, final README and tag | Pending |
+| 6 | Completed traceability, final audit, README and revision reference | Documentation audited; [submission checklist](lab6-submission-checklist.md). Final revision is identified by `lab6-submitted` after review/commit. |
 
 These are meaningful development groups, not a required commit count. A defect
 may justify a separate fix. The 22 objectives need enabled identifiable xUnit
@@ -57,4 +60,6 @@ The three Phase 1 infrastructure tests verify migrations/seed relationships,
 cross-scenario isolation/reset and fixed-date validation/checkout/return using
 fresh persisted state. All 22 automated TC6 objectives are now mapped and passed
 through Phase 4; OpenAPI consistency and both supervised MA6 checks passed
-in Phase 5. Final documentation audit and the Lab 6 submission tag remain.
+in Phase 5. The Phase 6 [audit](lab6-submission-checklist.md) checks the cumulative
+deliverables. The final documentation changes do not alter the tested source,
+fixtures, schema or test assertions.

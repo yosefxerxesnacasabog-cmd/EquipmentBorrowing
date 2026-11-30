@@ -1,4 +1,4 @@
-# Lab 6 requirements traceability (incremental)
+# Lab 6 requirements traceability
 
 The actual tests below live in
 [CatalogManagementTests](../tests/EquipmentBorrowing.IntegrationTests/CatalogManagementTests.cs).
@@ -38,12 +38,12 @@ infrastructure evidence and are not substituted for TC6 scenario completion.
 
 | API | Actual Phase 2/3 HTTP scenario | Additional executed Phase 4 coverage |
 | --- | --- | --- |
-| API-01 GET equipment | U01,U02; ID resolution U14/U16 | Client transport distinction E07; full OpenAPI consistency pending |
-| API-02 GET students | U13 matching and empty search; U14 ID resolution | Source boundary/manual checks pending |
+| API-01 GET equipment | U01,U02; ID resolution U14/U16 | E07 transport distinction; OpenAPI consistency and MA6-01/02 passed |
+| API-02 GET students | U13 matching and empty search; U14 ID resolution | HTTP-only source review and MA6-02 independent API checks passed |
 | API-03 GET student | U12 follows asserted Location; U13 before/after; U07 existing/missing | Required absent/empty semantics already verified; E08 persistence for created student/item |
 | API-04 POST student | U12 | E01 normalized duplicates and direct unique constraints; E03 invalid create; E08 restart |
 | API-05 PUT student | U13 | E01 normalized duplicate edit; E06 null/blank/duplicate update |
-| API-06 PATCH eligibility | U14 restrict and permit | U14 transitions passed; source/manual acceptance pending |
+| API-06 PATCH eligibility | U14 restrict and permit | U14 transitions passed; HTTP-only source review and MA6 acceptance passed |
 | API-07 GET item | U15 follows asserted Location; U16 before/after; U08 existing/missing | Required absent/empty semantics already verified; E08 persistence for created student/item |
 | API-08 POST item | U15 success and normalized duplicate | E01 actual unique constraints; E03 invalid create; E08 restart |
 | API-09 PUT item | U16 | E06 null/blank/duplicate/protected-field update |
@@ -94,4 +94,6 @@ earlier TC6 checks. MA6-01/02 passed with student observations and final fresh
 database comparison in [manual acceptance](lab6-manual-acceptance.md).
 Supporting evidence: [student confirmations](evidence/lab6/phase5-observations.json),
 [actual manual-environment API/desktop/DB captures](evidence/lab6/phase5-manual-api.json).
-No `lab6-submitted` tag exists yet; final audit/tagging is Phase 6.
+Final revision reference: `lab6-submitted`; resolve its SHA from Git. The
+[submission checklist](lab6-submission-checklist.md) maps the cumulative
+deliverables without replacing the original fourteen-case specifications.

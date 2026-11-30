@@ -1,5 +1,11 @@
 # Lab 6 execution and diagnostic record
 
+Final summary: all 22 automated objectives and both manual checks passed.
+Latest regression: 60 executed, 60 passed, zero failed/skipped. OpenAPI and
+actual restart are evidenced below. Earlier phases retain their then-current
+counts and pending-work notes as chronological records, not current blockers.
+See the [final audit](lab6-submission-checklist.md) for the cumulative state.
+
 ## Phase 1 - infrastructure verification
 
 Execution crossed midnight November 28-29, 2026 (Asia/Manila). Environment:
@@ -223,7 +229,7 @@ No production behavior correction or unresolved defect was observed in Phase 5.
 OpenAPI/source review, full 60-test regression, both manual checks and cleanup
 passed. Final submission audit/documentation and `lab6-submitted` remain Phase 6.
 
-## Remaining execution record
+## Final objective execution summary
 
 | Required objectives | Status | Planned phase |
 | --- | --- | --- |
@@ -232,4 +238,21 @@ passed. Final submission audit/documentation and `lab6-submitted` remain Phase 6
 | TC6-E01-E08 | Passed, eight objectives with 34 enabled individual/parameterized executions; real restart evidenced | 4 complete |
 | MA6-01/02 | Passed, actual student observations plus HTTP/DB/source evidence and cleanup | 5 complete |
 
-Remaining work: final deliverable audit/documentation and submission revision/tag.
+## Phase 6 - documentation and deliverable audit
+
+The cumulative source, working xUnit projects, all 22 scenario IDs and their
+actual enabled executions, 14 UC/BR rows, 16 API operation mappings, deterministic
+fixture, PostgreSQL readback/constraints/rollback, actual API restart, OpenAPI,
+manual observations, setup and baseline were audited on November 29, 2026.
+The [checklist](lab6-submission-checklist.md) identifies their actual locations.
+
+The implementation/test state audited is Phase 5 commit
+`127511bb9a6a16759969a1781d175ee2d985b9a0`. Final Phase 6 changes are documentation
+only; the 60-test and manual execution evidence is unchanged. This is not a claim
+of another test run on either partner's computer. No known unresolved application
+defect was observed within the executed checks; limitations of doubles, the
+targeted schema validator and manual scope remain disclosed.
+
+The final revision is the commit targeted by `lab6-submitted`, resolved from Git
+after the final reviewed documentation commit. `lab5-submitted` remains the
+authentic baseline. No historical commit or tag is fabricated or rewritten.

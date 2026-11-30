@@ -1,4 +1,11 @@
-# Laboratory Activity 6 - automated verification (in progress)
+# Laboratory Activity 6 - automated verification and regression testing
+
+**Prepared by:**
+
+- Yosef Xerxes S. Nacasabog
+- Jazz Dwight W. Salac
+
+**Section:** BSIT-3Cx
 
 Lab 6 continues the authentic Lab 5 submission at
 `bd9b44b06d430892ddc04833202f875be3d5a602` on branch `lab6`.
@@ -45,7 +52,10 @@ three fixture checks, two contract checks and seven legacy tests).
 All 16 APIs use the actual HTTP pipeline.
 TC6-E08 includes an actual API process restart. OpenAPI consistency passed in
 Phase 5; MA6-01/02 student observations and final readback also passed.
-Phase 6 final audit/documentation and submission tag remain pending.
+The final deliverable audit is recorded in
+[the submission checklist](docs/lab6-submission-checklist.md).
+The completed revision is identified by `lab6-submitted`. Resolve its full SHA
+with `git rev-parse 'lab6-submitted^{commit}'`; preserve `lab5-submitted`.
 
 Phase 5 verification: two OpenAPI consistency tests and the full 60-test suite passed.
 Successful request/actual response bodies are now checked against the schema
@@ -56,7 +66,7 @@ MA6 observations, screenshot, wire captures and cleanup are complete; see
 [supervised manual checks](docs/lab6-manual-acceptance.md) and
 [environment reproduction](scripts/lab6/README.md).
 See [execution and diagnostics](docs/lab6-execution-record.md),
-[incremental traceability](docs/lab6-traceability.md) and
+[completed traceability](docs/lab6-traceability.md) and
 [Phase 2 HTTP/database captures](docs/evidence/lab6/phase2-http-evidence.json) and
 [Phase 3 HTTP/database captures](docs/evidence/lab6/phase3-http-evidence.json),
 [Phase 4 fault/recovery evidence](docs/evidence/lab6/phase4-evidence.json) and
